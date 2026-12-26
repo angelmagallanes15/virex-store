@@ -1,0 +1,18 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /orders/{id} {
+      allow create: if request.auth != null
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.items is list
+        && request.resource.data.items.size() > 0
+        && request.resource.data.payment in ['COD','GCash','Card'];
+      allow read: if request.auth != null && resource.data.userId == request.auth.uid;
+    }
+    match /subscribers/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['email','at'])
+        && request.resource.data.email is string
+        && request.resource.data.email.size() < 100;
+    }
+  }
+}

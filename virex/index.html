@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virex | Power Beyond Limits</title>
+<link href="https://fonts.googleapis.com/css2?family=Saira:ital,wght@0,400;0,600;1,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<p class="promo">Free shipping on orders over ₱10,000. School demo, no real payments.</p>
+<header>
+  <a class="logo" href="#home">Virex</a>
+  <button id="menu" aria-expanded="false">Menu</button>
+  <nav id="nav">
+    <a href="#home">Home</a><a href="#collection">Collection</a><a href="#about">About</a>
+    <span id="who"></span>
+    <button data-auth="up">Sign Up</button>
+    <button data-auth="in" class="solid">Sign In</button>
+    <button id="out" hidden>Sign Out</button>
+  </nav>
+  <button id="cartBtn">Cart (<span id="count">0</span>)</button>
+</header>
+<main>
+<section id="home" class="hero">
+  <div class="slides" id="slides">
+    <div class="slide on"><img src="images/banner.jpg" alt="Virex Redmi, Power Beyond Limits: 5G, long-lasting battery, 108MP AI camera, Snapdragon 5 Gen 5"></div>
+    <div class="slide text"><h2>Charge less, do more</h2><p>Phones built to last through a full school day.</p></div>
+    <div class="slide text alt"><h2>Gear up your phone</h2><p>Earbuds, chargers and power banks to match.</p></div>
+  </div>
+  <div class="herobar"><div id="dots"></div><a class="btn" href="#collection">Shop Now</a></div>
+</section>
+<section><h2>Featured</h2><div id="featured" class="grid two"></div></section>
+<section id="collection"><h2>All products</h2><div id="grid" class="grid"></div></section>
+<section id="about"><h2>About Virex</h2><p>Virex is our class project for “E-Commerce Site &amp; Internet Marketing”. It is a demo store: nothing is sold or shipped, and it is not affiliated with Xiaomi or Redmi.</p></section>
+<section id="faq"><h2>FAQ</h2>
+  <details><summary>Is this a real store?</summary><p>No. It is a school demo and no money is collected.</p></details>
+  <details><summary>Which payments can I pick?</summary><p>COD, GCash or Card. All three are mock options.</p></details>
+  <details><summary>Do I need an account?</summary><p>Yes, sign up or sign in before placing an order.</p></details>
+</section>
+<section><h2>Get deal alerts</h2>
+  <form id="news" class="row"><input type="email" name="email" required maxlength="90" placeholder="Your email" aria-label="Your email"><button class="btn">Subscribe</button></form>
+  <p id="newsMsg" role="status"></p>
+</section>
+</main>
+<footer><div id="links"></div><button id="privacyBtn">Privacy notice</button></footer>
+
+<aside id="cart" aria-label="Cart" inert>
+  <button class="x" id="closeCart">Close</button><h2>Your cart</h2>
+  <div id="items"></div>
+  <p class="total">Subtotal <b id="subtotal"></b></p>
+  <button class="btn" id="checkout">Check out</button>
+</aside>
+
+<dialog id="auth">
+  <button class="x" data-close>Close</button><h2 id="authTitle"></h2>
+  <form id="authForm">
+    <label>Email<input type="email" name="email" required autocomplete="email"></label>
+    <label>Password (6 or more characters)<input type="password" name="password" required minlength="6" autocomplete="current-password"></label>
+    <button class="btn" id="authGo"></button>
+  </form>
+  <button id="swap" class="link"></button><p id="authMsg" role="alert"></p>
+</dialog>
+
+<dialog id="pay">
+  <button class="x" data-close>Close</button><h2>Checkout</h2>
+  <form id="order">
+    <label>Name<input name="name" required maxlength="60"></label>
+    <label>Email<input type="email" name="email" required></label>
+    <label>Address<textarea name="address" required maxlength="200"></textarea></label>
+    <label>Payment (mock)<select name="payment"><option>COD</option><option>GCash</option><option>Card</option></select></label>
+    <button class="btn">Place order</button>
+  </form>
+  <p id="orderMsg" role="status"></p>
+</dialog>
+
+<dialog id="privacy">
+  <h2>Privacy notice</h2>
+  <p>This school demo saves your account email, the order details you type and newsletter emails. Please use a made-up address and a password you don’t use elsewhere. Project owners can view this data and will delete it on request.</p>
+  <button class="btn" data-close>I understand</button>
+</dialog>
+
+<script src="links.js"></script>
+<script src="firebase-config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
