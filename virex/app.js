@@ -151,4 +151,3 @@ $("#checkout").onclick = () => {
 };
 $("#privacy").addEventListener("close", () => store.set("privacyOk", true));
 render();
-if (!store.get("privacyOk", false)) $("#privacy").showModal();
